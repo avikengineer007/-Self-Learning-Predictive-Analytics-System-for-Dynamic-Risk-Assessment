@@ -1,0 +1,44 @@
+domain:
+  name: "credit_default"
+  description: "Predict probability of borrower default within 12 months"
+  target_column: "default_12m"
+  timestamp_column: "application_date"
+  outcome_timestamp_column: "outcome_date"
+  id_column: "application_id"
+  decision_column: "approved" # Used to account for reject inference bias
+
+features:
+  numeric:
+    - "annual_income"
+    - "loan_amount"
+    - "credit_score"
+    - "debt_to_income"
+    - "utilization_rate"
+    - "months_employed"
+    - "num_open_accounts"
+    - "num_delinquencies_2y"
+  categorical:
+    - "home_ownership"
+    - "loan_purpose"
+  protected_attributes:
+    - "age_group"
+    - "gender"
+
+risk_bands:
+  low_max: 0.10
+  medium_max: 0.30
+  # > 0.30 is high
+
+evaluation:
+  fixed_fpr: 0.05
+  min_pr_auc: 0.35
+
+drift:
+  psi_warning: 0.10
+  psi_critical: 0.25
+  adwin_delta: 0.002
+
+retraining:
+  schedule_days: 7
+  min_confirmed_outcomes: 200
+  promotion_metric: "pr_auc"
