@@ -1,0 +1,2 @@
+# -Self-Learning-Predictive-Analytics-System-for-Dynamic-Risk-Assessment
+A production-style self-learning predictive analytics system for dynamic credit default risk assessment. Built with LightGBM, River online learning, SHAP explanations, FastAPI, SQLite, MLflow, and Streamlit, it features PSI/ADWIN drift detection, automated retraining, champion/challenger promotion with human approval, and fairness/bias safeguards.
